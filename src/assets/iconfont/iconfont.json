@@ -1,0 +1,30 @@
+{
+  "id": "4670770",
+  "name": "水卫仕H5",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "16516748",
+      "name": "等待中",
+      "font_class": "dengdaizhong",
+      "unicode": "e6b3",
+      "unicode_decimal": 59059
+    },
+    {
+      "icon_id": "35953651",
+      "name": "警告",
+      "font_class": "jinggao",
+      "unicode": "e656",
+      "unicode_decimal": 58966
+    },
+    {
+      "icon_id": "41764004",
+      "name": "正确",
+      "font_class": "zhengque",
+      "unicode": "e657",
+      "unicode_decimal": 58967
+    }
+  ]
+}
