@@ -1,27 +1,29 @@
 <template>
-  <div class="wrapper relative">
+  <div class="wrapper">
     <div class="corner-box flex flex-col items-center">
       <div class="icon-container">
-        <i :class="iconClass.icon" :style="{ fontSize: '5rem', color: iconClass.color }"></i>
+        <i :class="iconClass.icon" :style="{ fontSize: '8rem', color: iconClass.color }"></i>
       </div>
       <div class="text-center result-text">{{ result }}</div>
       <div class="divider w-full"></div>
-      <div class="label self-start">防伪码：</div>
-      <div class="code self-start">{{ code }}</div>
-      <template v-if="isSuccess === 1 && displayName">
-        <div class="label self-start">产品名称：</div>
-        <div class="self-start tip-text">{{ displayName }}</div>
-      </template>
-      <template v-if="custName">
-        <div class="label self-start">经销商：</div>
-        <div class="self-start tip-text">{{ custName }}</div>
-      </template>
-      <div v-if="recordTimes >= 3" class="label self-start">
-        <span>已查次数：</span>
-        <span class="tip-text" style="margin:0 1rem">{{ recordTimes }}</span>
-      </div>
+      <section class="main-content">
+        <div class="label self-start">防伪码：</div>
+        <div class="tip-text self-start">{{ code }}</div>
+        <template v-if="isSuccess === 1 && displayName">
+          <div class="label self-start">产品名称：</div>
+          <div class="self-start tip-text">{{ displayName }}</div>
+        </template>
+        <template v-if="custName">
+          <div class="label self-start">经销商：</div>
+          <div class="self-start tip-text">{{ custName }}</div>
+        </template>
+        <div v-if="recordTimes >= 5" class="label self-start">
+          <span>已查次数：</span>
+          <span class="tip-text" style="margin:0 1rem">{{ recordTimes }}</span>
+        </div>
+      </section>
       <section class="qrcode text-center">
-        <div class="qrcode-img">
+        <div>
           <img src="@/assets/images/qrcode-15cm.jpg" />
         </div>
         <div class="qrcode-tip">
@@ -53,7 +55,7 @@ const iconClass = computed(() => {
 
   if (isSuccess.value === 1) {
     icon = 'iconfont icon-zhengque';
-    color = '#2F8AFC';
+    color = '#4fb34f';
   } else if (isSuccess.value === -1) {
     icon = 'iconfont icon-jinggao';
     color = '#F56C6C';
@@ -111,7 +113,6 @@ onMounted(async () => {
   await validateCode();
 
   if (isSuccess.value === 1) {
-
     getQueryLog();
     getCustInfo();
   }
@@ -120,85 +121,88 @@ onMounted(async () => {
 </script>
 
 <style lang="scss" scoped>
-.tip-text {
-  margin: 0 2rem;
-  font-size: 1.8rem;
-  color: #838383;
-
-}
-
-.icon-container {
-  text-align: center;
-}
-
-.result-text {
-  font-size: 32px;
-  color: #4e83b3;
-}
-
-.divider {
-  border-top: 1px solid #CCC;
-  margin: 32px 0;
-}
-
-.label {
-  font-size: 1.8rem;
-  padding: .75rem 0;
-  margin: 0 2rem;
-  color: #838383;
-}
-
-.code {
-  font-size: 1.8rem;
-  margin: 0 2rem;
-  color: #838383;
-}
-
 .wrapper {
-  background-color: #0074bf;
-  height: 100%;
+  background-color: #56bc72;
+  min-height: 100vh;
   min-width: 40rem;
-  min-height: 86rem;
-}
+  height: auto;
+  position: relative;
+  overflow-y: auto;
+  // max-height: 300%;
+  // min-height: 86rem;
 
-.wrapper::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 10px;
-  transform: translateX(-50%);
-  width: 280px;
-  height: 200px;
-  background: url('@/assets/images/seaways-logo.jpg') no-repeat;
-  background-size: contain;
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 60px;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 106px;
+    background: url('@/assets/images/seaways-logo.png') no-repeat;
+    background-size: contain;
+  }
 }
 
 .corner-box {
-  border: 1px solid rgba(23, 85, 127, 0.65);
-  border-radius: 12px;
+  // border: 1px solid rgba(23, 85, 127, 0.65);
+  border-radius: 18px;
   background-color: white;
   position: relative;
   margin: 200px 6% 6% 6%;
   padding-top: 50px;
-  height: calc(100% - 200px - 6%)
-}
+  min-height: calc(100% - 200px - 6%);
 
-.qrcode {
-  position: absolute;
-  bottom: 80px;
-}
+  .icon-container {
+    text-align: center;
+  }
 
-.qrcode img {
-  width: 180px;
-  height: 180px;
-  margin: 0 auto;
-}
+  .result-text {
+    font-size: 37px;
+    font-weight: 600;
+    color: #293329;
+  }
 
-.qrcode-tip {
-  padding-top: 10px;
-  margin: 0 auto;
-  font-size: 24px;
-  text-align: center;
-  color: #838383;
+  .divider {
+    border-top: 1px solid #CCC;
+    margin: 32px 0;
+  }
+
+  .main-content {
+    width: 100%;
+    padding-bottom: 150px;
+
+    .tip-text {
+      margin: 0 2rem;
+      font-size: 1.8rem;
+      color: #56665D;
+    }
+
+    .label {
+      font-size: 1.8rem;
+      padding: .75rem 0;
+      margin: 0 2rem;
+      color: #2B332F;
+    }
+  }
+
+  .qrcode {
+    position: absolute;
+    bottom: 30px;
+
+    img {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto;
+    }
+
+    .qrcode-tip {
+      padding-top: 10px;
+      margin: 0 auto;
+      font-size: 24px;
+      text-align: center;
+      color: #838383;
+    }
+  }
 }
 </style>
