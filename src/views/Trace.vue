@@ -22,14 +22,14 @@
           <span class="tip-text" style="margin:0 1rem">{{ recordTimes }}</span>
         </div>
       </section>
-      <section class="qrcode text-center">
+      <!-- <section class="qrcode text-center">
         <div>
           <img src="@/assets/images/qrcode-15cm.jpg" />
         </div>
         <div class="qrcode-tip">
           长按识别<br />关注微信公众号
         </div>
-      </section>
+      </section> -->
     </div>
   </div>
 </template>
