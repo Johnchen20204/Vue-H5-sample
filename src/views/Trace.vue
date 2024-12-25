@@ -135,10 +135,10 @@ onMounted(async () => {
     content: '';
     position: absolute;
     left: 50%;
-    top: 60px;
+    top: 30px;
     transform: translateX(-50%);
-    width: 400px;
-    height: 106px;
+    width: 300px;
+    height: 300px;
     background: url('@/assets/images/seaways-logo.png') no-repeat;
     background-size: contain;
   }
@@ -146,12 +146,13 @@ onMounted(async () => {
 
 .corner-box {
   // border: 1px solid rgba(23, 85, 127, 0.65);
+  z-index: 10;
   border-radius: 18px;
   background-color: white;
   position: relative;
-  margin: 200px 6% 6% 6%;
+  margin: 320px 6% 6% 6%;
   padding-top: 50px;
-  min-height: calc(100% - 200px - 6%);
+  min-height: calc(100% - 320px - 6%);
 
   .icon-container {
     text-align: center;
