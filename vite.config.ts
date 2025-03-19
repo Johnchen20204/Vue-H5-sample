@@ -15,11 +15,11 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': {
+      '/h5/api': {
         // target: 'http://localhost:3033',
-        target: 'http://t.seawaysbio.com/api',
+        target: 'http://t.seawaysbio.com/h5/api',
         changeOrigin: true,
-        rewrite: (path) => path.replace(new RegExp(`^/api`), ''),
+        rewrite: (path) => path.replace(new RegExp(`^/h5/api`), ''),
       },
     },
     open: true, // 项目启动后，自动打开

@@ -4,7 +4,7 @@ import axios, { type AxiosRequestConfig } from 'axios';
 
 const service = axios.create({
   // baseURL: process.env.VUE_APP_BASE_API, // url = base url + request url
-  baseURL:"/api", 
+  baseURL: "/h5/api",
   timeout: 5000
   // withCredentials: true // send cookies when cross-domain requests
 })
@@ -23,20 +23,20 @@ service.interceptors.request.use(
 // Response interceptors
 service.interceptors.response.use(
   (response) => {
-      // apiData 是 api 返回的数据
-      const apiData = response.data
-      // 二进制数据则直接返回
-      const responseType = response.request?.responseType
-      if (responseType === "blob" || responseType === "arraybuffer") return apiData
+    // apiData 是 api 返回的数据
+    const apiData = response.data
+    // 二进制数据则直接返回
+    const responseType = response.request?.responseType
+    if (responseType === "blob" || responseType === "arraybuffer") return apiData
 
-      const code = apiData.code
+    const code = apiData.code
 
-      // 如果没有 code, 代表这不是项目后端开发的 api
-      if (code === undefined) {
-        // Todo:提示
-        // ElMessage.error("非本系统的接口")
-        return Promise.reject(new Error("非本系统的接口"))
-      }
+    // 如果没有 code, 代表这不是项目后端开发的 api
+    if (code === undefined) {
+      // Todo:提示
+      // ElMessage.error("非本系统的接口")
+      return Promise.reject(new Error("非本系统的接口"))
+    }
 
     if (code !== 0) {
       return Promise.reject(new Error(apiData?.message || 'Error'))
