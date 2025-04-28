@@ -22,14 +22,6 @@
           <span class="tip-text" style="margin:0 1rem">{{ recordTimes }}</span>
         </div>
       </section>
-      <!-- <section class="qrcode text-center">
-        <div>
-          <img src="@/assets/images/qrcode-15cm.jpg" />
-        </div>
-        <div class="qrcode-tip">
-          长按识别<br />关注微信公众号
-        </div>
-      </section> -->
     </div>
   </div>
 </template>
@@ -38,16 +30,16 @@ import { useRoute } from 'vue-router'
 import { authCode, fetchQueryLog, fetchCustInfo } from '@/api/object-code';
 import { ref, onMounted, computed } from 'vue';
 
-const route = useRoute()
-const code = ref<string>(route.params?.code as string);
-const result = ref('请稍候');
-const displayName = ref('');
+const { params } = useRoute()
+const code = ref<string>((params.code as string || '').split(',')[0]);
+const result = ref<string>('请稍候');
+const displayName = ref<string>('');
 const isSuccess = ref<number | undefined>();
-const traceCodeRef = ref('');
-const recordTimes = ref(0);
-const custName = ref('');
+const traceCodeRef = ref<string>('');
+const recordTimes = ref<number>(0);
+const custName = ref<string>('');
 
-const version = computed(() => route.params.version as string || '1');
+const version = computed(() => params.version as string || '1');
 
 const iconClass = computed(() => {
   let icon = ''
@@ -83,12 +75,8 @@ const validateCode = async () => {
 // 查询物流码查询记录
 const getQueryLog = async () => {
   try {
-    const result = await fetchQueryLog({
-      traceCode: traceCodeRef.value,
-      geoInfo: {}
-    })
-
-    recordTimes.value = (result?.records?.length || 0) + 1
+    const { records } = await fetchQueryLog(traceCodeRef.value)
+    recordTimes.value = (records?.length || 0) + 1
   } catch (error) {
     console.error(error);
   }
@@ -97,17 +85,12 @@ const getQueryLog = async () => {
 // 查询客户信息
 const getCustInfo = async () => {
   try {
-    const result = await fetchCustInfo({
-      traceCode: traceCodeRef.value,
-    })
-
-    custName.value = result?.customerName
-
+    const { records } = await fetchQueryLog(traceCodeRef.value)
+    recordTimes.value = (records?.length || 0) + 1
   } catch (error) {
     console.error(error);
   }
 }
-
 
 onMounted(async () => {
   await validateCode();
@@ -128,8 +111,6 @@ onMounted(async () => {
   height: auto;
   position: relative;
   overflow-y: auto;
-  // max-height: 300%;
-  // min-height: 86rem;
 
   &::before {
     content: '';
@@ -145,7 +126,6 @@ onMounted(async () => {
 }
 
 .corner-box {
-  // border: 1px solid rgba(23, 85, 127, 0.65);
   z-index: 10;
   border-radius: 18px;
   background-color: white;

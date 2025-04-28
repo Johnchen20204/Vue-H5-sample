@@ -16,8 +16,8 @@ export default defineConfig({
   server: {
     proxy: {
       '/h5/api': {
-        // target: 'http://localhost:3033',
-        target: 'http://t.seawaysbio.com/h5/api',
+        target: 'http://localhost:3035',
+        //target: 'http://t.seawaysbio.com/h5/api',
         changeOrigin: true,
         rewrite: (path) => path.replace(new RegExp(`^/h5/api`), ''),
       },
