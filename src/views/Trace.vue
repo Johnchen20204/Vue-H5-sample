@@ -85,8 +85,8 @@ const getQueryLog = async () => {
 // 查询客户信息
 const getCustInfo = async () => {
   try {
-    const { records } = await fetchQueryLog(traceCodeRef.value)
-    recordTimes.value = (records?.length || 0) + 1
+    const { customerName } = await fetchCustInfo(traceCodeRef.value)
+    custName.value = customerName || ''
   } catch (error) {
     console.error(error);
   }
