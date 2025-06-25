@@ -8,3 +8,5 @@ export const fetchQueryLog = (traceCode: string, geoInfo: any = {}) => http.post
 // 获取物流码关联的客户信息
 export const fetchCustInfo = (traceCode: string) => http.post('/qrcode/trace-code/code-cust-info/', { traceCode })
 
+// 获取物流码关联的分销客户信息
+export const fetchDistCustInfo = (info: any) => http.get('https://d.seawaysbio.com/api/distribution/distInfo', { params: { ...info } })
